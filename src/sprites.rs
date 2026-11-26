@@ -84,28 +84,29 @@ const SIT_BODY: &[&str] = &[
     ".kkkkkkkkkkkkkkk..",
 ];
 
-// ---- sleeping (20 wide) ----
+// ---- sleeping (26 wide) ----
+// Curled-up loaf: head resting on the right, tail wrapped along the front.
+// The two frames differ only in the top rows, so the back rises and falls.
 
-const SLEEP_A: &[&str] = &[
-    "..............k..k..",
-    "....kkkkkkkk.kokkok.",
-    "..kkoodoodoookooook.",
-    ".kooodoodoodokdoodk.",
-    "kooooooooooookcpcck.",
-    "koooooooooooookkkkk.",
-    "kcoooooooooooooook..",
-    ".kkkkkkkkkkkkkkkk...",
+const SLEEP_BODY: &[&str] = &[
+    "..kkoodoodoodoookopkkkkpok",
+    ".koodoodoodoodookooooooook",
+    "kooodoodoodoooookoddooddok",
+    "koooooooooooooookooccpccok",
+    "kooooooooooooooookoccccok.",
+    "koooooooooooooooookkkkkkok",
+    "kooookdddddddddddddddddcck",
+    ".kkkkkkkkkkkkkkkkkkkkkkkk.",
 ];
 
-const SLEEP_B: &[&str] = &[
-    "....kkkkkkkk..k..k..",
-    "...kooooooookkokkok.",
-    "..kooodoodoookooook.",
-    ".kooodoodoodokdoodk.",
-    "kooooooooooookcpcck.",
-    "koooooooooooookkkkk.",
-    "kcoooooooooooooook..",
-    ".kkkkkkkkkkkkkkkk...",
+const SLEEP_EXHALE: &[&str] = &[
+    ".................k......k.",
+    "....kkkkkkkkkk..kok....kok",
+];
+
+const SLEEP_INHALE: &[&str] = &[
+    "....kkkkkkkkkk...k......k.",
+    "...kooooooooook.kok....kok",
 ];
 
 // ---- overlays ----
@@ -193,7 +194,10 @@ impl Sprites {
                 build(&[SIT_EARS, EYES_SHUT, MUZZLE, CHIN_LICK, SIT_BODY]),
                 build(&[BLANK, SIT_EARS, EYES_SHUT, MUZZLE, CHIN_LICK, &SIT_BODY[1..]]),
             ],
-            sleep: [build(&[SLEEP_A]), build(&[SLEEP_B])],
+            sleep: [
+                build(&[SLEEP_EXHALE, SLEEP_BODY]),
+                build(&[SLEEP_INHALE, SLEEP_BODY]),
+            ],
         }
     }
 
@@ -205,7 +209,7 @@ impl Sprites {
             Pose::Air => (&self.walk[0], 22, 16),
             Pose::Sit { blink } => (&self.sit[blink as usize], 13, 18),
             Pose::Groom(i) => (&self.groom[i as usize % 2], 13, 18),
-            Pose::Sleep(i) => (&self.sleep[i as usize % 2], 22, 24),
+            Pose::Sleep(i) => (&self.sleep[i as usize % 2], 23, 22),
         };
         let mut out = *src;
         if flip {
